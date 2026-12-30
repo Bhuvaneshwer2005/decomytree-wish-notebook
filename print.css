@@ -1,0 +1,156 @@
+/* The notebook as A6 pages. Each one becomes a page of the PDF, and on paper
+   four of them share a sheet. */
+
+@page { margin: 0; }
+
+body { background: var(--pine); font: 14px/1.4 var(--plain); }
+
+.bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px 20px;
+  background: var(--pine-soft);
+  color: var(--paper);
+}
+.bar button {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #3b2a12;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bar .quiet { background: none; box-shadow: inset 0 0 0 1px var(--gold); color: var(--paper); }
+.bar button:disabled { opacity: .6; cursor: default; }
+.bar button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+#sheets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px;
+}
+
+.spread { display: contents; }
+
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 105mm;
+  height: 148mm;
+  padding: 24px 22px 14px 46px;
+  overflow: hidden;
+  contain: layout;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.4 var(--plain); /* set here too: the PDF draws each sheet by itself */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Spiral binding */
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 14px auto 14px 2px;
+  width: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='28'%3E%3Ccircle cx='22' cy='14' r='4' fill='%2312352d' fill-opacity='.55'/%3E%3Cpath d='M22 14C18 5 3 6 3 13c0 5 9 6 14 4' fill='none' stroke='%23b99a5b' stroke-width='3.500' stroke-linecap='round'/%3E%3Cpath d='M22 13C18 4.500 4 5 3.500 12' fill='none' stroke='%23f3e2b8' stroke-width='1.500' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat space;
+}
+
+.sheet--cover { padding: 16px 16px 16px 40px; background: var(--berry); color: var(--paper); }
+.stitch {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1.500px dashed #e3a09a;
+  border-radius: 10px;
+  text-align: center;
+}
+.stitch img { width: 170px; }
+.label {
+  width: 100%;
+  margin: 24px 0 20px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  transform: rotate(-1.500deg);
+}
+.label h1 { font: 400 30px/1.35 var(--hand); overflow-wrap: anywhere; }
+.label h1.long { font-size: 22px; }
+.label p { color: var(--ink-soft); overflow-wrap: anywhere; }
+.count { font: 400 18px/1.5 var(--hand); }
+
+.head { display: flex; align-items: center; gap: 14px; height: 74px; margin-bottom: 14px; }
+.head div { min-width: 0; }
+.sticker { border: 1px solid var(--paper-edge); box-shadow: none; }
+.from {
+  display: -webkit-box;
+  overflow: hidden;
+  font: 400 20px/1.35 var(--hand);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.date { color: var(--ink-soft); font-size: 13px; }
+
+/* Whole lines only, so writing never gets sliced at the foot of a page. */
+.lines {
+  flex: none;
+  height: calc(var(--line) * 14);
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line));
+}
+.sheet--more .head { display: none; }
+.sheet--more .lines { height: calc(var(--line) * 17); }
+.message {
+  font: 400 16px/var(--line) var(--hand);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+}
+.number { flex: none; color: var(--ink-soft); font-size: 12px; }
+.sign {
+  overflow: hidden;
+  padding: 0 3px;
+  color: var(--berry);
+  font: 400 17px/1.7 var(--script);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media print {
+  body { background: none; }
+  .bar { display: none; }
+  #sheets { display: block; padding: 0; }
+  /* 92% lets two rows fit on both A4 and US Letter, clear of the edges that
+     printers cannot reach. */
+  .spread {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .spread + .spread { break-before: page; }
+  .sheet { zoom: .92; }
+}

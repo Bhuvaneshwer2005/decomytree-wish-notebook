@@ -1,0 +1,44 @@
+:root {
+  --pine: #12352d;
+  --pine-soft: #1d4a3f;
+  --berry: #b23a43;
+  --berry-dark: #8e2a33;
+  --paper: #fbf6e9;
+  --paper-edge: #e6dcc3;
+  --rule: #dbe3dc;
+  --ink: #2b3a34;
+  --ink-soft: #66736b;
+  --gold: #e2c98f;
+  --line: 28px;
+  --hand: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --script: "Segoe Script", "Snell Roundhand", "Apple Chancery", var(--hand);
+  --plain: "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+.sticker {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(43, 58, 52, .18);
+  transform: rotate(-4deg);
+}
+.sticker::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  width: 38px;
+  height: 15px;
+  background: repeating-linear-gradient(115deg, #e98f8f 0 5px, #f6c9c3 5px 10px);
+  opacity: .88;
+  transform: rotate(3deg);
+}
+.sticker img { width: 58px; height: 58px; object-fit: contain; }

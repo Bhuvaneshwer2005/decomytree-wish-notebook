@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Wish Notebook for Deco My Tree",
+  "description": "A cute little notebook that collects the wishes friends hung on your Deco My Tree.",
+  "version": "1.3.0",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": ["https://decomytree.net/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Open my wish notebook",
+    "default_popup": "notebook.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://decomytree.net/*"],
+      "js": ["page-button.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["notebook.html"],
+      "matches": ["https://decomytree.net/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
